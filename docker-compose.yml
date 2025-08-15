@@ -1,0 +1,28 @@
+
+networks:
+  backend:
+
+services:
+  customerdb:
+    container_name: customer-db
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Devid.Docker@Passw0rd
+    networks:
+    - backend
+    ports:
+      - 8001:1433
+    
+  customerwebapi:
+    container_name: customer-api
+    image: ${DOCKER_REGISTRY-}customerwebapi
+    build:
+      context: .
+      dockerfile: CustomerWebAPI/Dockerfile
+    ports:
+      - 8002:8080
+    networks:
+      - backend
+    environment:
+      - CustomerDB_ConnectionString=Server=customer-db;Database=CustomerDB;User Id=sa;Password=Devid.Docker@Passw0rd;TrustServerCertificate=True;
