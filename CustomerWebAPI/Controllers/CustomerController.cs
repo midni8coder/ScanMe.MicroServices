@@ -1,6 +1,7 @@
 ﻿using CustomerWebAPI.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -16,11 +17,11 @@ namespace CustomerWebAPI.Controllers
             _context = context;
         }
         [HttpGet]
-        public IActionResult GetCustomers()
+        public async Task<IActionResult> GetCustomers()
         {
             try
             {
-                var customers = _context.Customers.ToList();
+                var customers = await _context.Customers.ToListAsync();
                 return Ok(customers);
             }
             catch (Exception ex)

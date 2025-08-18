@@ -4,7 +4,7 @@ networks:
 
 services:
   customerdb:
-    container_name: customer-db
+    container_name: sql-db
     image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
       - ACCEPT_EULA=Y
@@ -25,4 +25,18 @@ services:
     networks:
       - backend
     environment:
-      - CustomerDB_ConnectionString=Server=customer-db;Database=CustomerDB;User Id=sa;Password=Devid.Docker@Passw0rd;TrustServerCertificate=True;
+      - CustomerDB_ConnectionString=Server=sql-db;Database=CustomerDB;User Id=sa;Password=Devid.Docker@Passw0rd;TrustServerCertificate=True;
+
+  cardwebapi:
+    container_name: card-api
+    image: ${DOCKER_REGISTRY-}cardwebapi
+    build:
+      context: .
+      dockerfile: CardWebAPI/Dockerfile
+    ports:
+      - 8003:8080
+    networks:
+      - backend
+    environment:
+      - CardDB_ConnectionString=Server=sql-db;Database=CardDB;User Id=sa;Password=Devid.Docker@Passw0rd;TrustServerCertificate=True;
+

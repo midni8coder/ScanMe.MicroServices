@@ -17,5 +17,7 @@ namespace CustomerWebAPI.Models
         public string MobileNumber { get; set; }
         [Column("email")]
         public string Email { get; set; }
+        [Column("spouse_name")]
+        public string SpouseName { get; set; }
     }
 }

@@ -9,6 +9,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomerWebAPI", "CustomerW
 EndProject
 Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{81DDED9D-158B-E303-5F62-77A2896D2A5A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B1FA7705-5667-44C0-AA12-1EE8B18972B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardWebAPI", "CardWebAPI\CardWebAPI.csproj", "{6510D964-EA83-49F2-9791-57D840BCAD17}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,12 +27,18 @@ Global
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6510D964-EA83-49F2-9791-57D840BCAD17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6510D964-EA83-49F2-9791-57D840BCAD17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6510D964-EA83-49F2-9791-57D840BCAD17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6510D964-EA83-49F2-9791-57D840BCAD17}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{02EA681E-C7D8-13C7-8484-4AC65E1B71E8} = {B1FA7705-5667-44C0-AA12-1EE8B18972B5}
 		{3A876512-0CF5-4F8C-B3F3-D08C8F751FF1} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{6510D964-EA83-49F2-9791-57D840BCAD17} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {FE380C7E-44C7-42A4-BD4D-3AB555FAADFF}
